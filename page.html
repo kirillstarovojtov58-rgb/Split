@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+<meta charset="UTF-8">
+<title>🔥 Yandex Split Warmup</title>
+<style>
+  :root {
+    --bg:#0b0f17; --bg2:#111827; --card:#161e2e; --card2:#1e293b;
+    --border:#243044; --txt:#e6edf7; --muted:#8896ad;
+    --accent:#fc3f1d; --accent2:#ff7a45;
+    --ok:#22c55e; --warn:#f59e0b; --err:#ef4444;
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:var(--font);min-height:100vh}
+  body{background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(252,63,29,.15), transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, rgba(99,102,241,.13), transparent 55%),
+    var(--bg);}
+  .app{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{width:42px;height:42px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-size:22px;
+    box-shadow:0 8px 24px rgba(252,63,29,.35)}
+  .brand h1{font-size:20px;margin:0;letter-spacing:-.2px}
+  .brand .tag{font-size:12px;color:var(--muted)}
+  .badge{font-size:12px;padding:4px 10px;border-radius:20px;
+    background:rgba(34,197,94,.12);color:var(--ok);
+    border:1px solid rgba(34,197,94,.35)}
+  .grid{display:grid;grid-template-columns:380px 1fr;gap:22px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--border);border-radius:16px;padding:22px;
+    box-shadow:0 10px 30px rgba(0,0,0,.30)}
+  .card h2{font-size:14px;text-transform:uppercase;letter-spacing:1.2px;
+    color:var(--muted);margin:0 0 16px 0;font-weight:600;
+    display:flex;align-items:center;gap:8px}
+  .card h2::before{content:'';width:4px;height:14px;background:var(--accent);
+    border-radius:3px;display:inline-block}
+  label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+  input,select{width:100%;padding:11px 13px;font-size:14px;background:var(--bg2);
+    color:var(--txt);border:1px solid var(--border);border-radius:10px;
+    outline:none;transition:border .2s,box-shadow .2s}
+  input:focus,select:focus{border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(252,63,29,.15)}
+  button.primary{width:100%;margin-top:18px;padding:13px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;font-weight:600;font-size:15px;border:none;border-radius:12px;
+    cursor:pointer;transition:transform .12s,box-shadow .2s,opacity .2s;
+    box-shadow:0 8px 20px rgba(252,63,29,.30)}
+  button.primary:hover:not(:disabled){transform:translateY(-1px);
+    box-shadow:0 12px 26px rgba(252,63,29,.4)}
+  button.primary:disabled{opacity:.55;cursor:not-allowed}
+  .plan-day{margin-bottom:14px}
+  .plan-day summary{cursor:pointer;padding:10px 14px;border-radius:10px;
+    background:var(--bg2);font-size:14px;font-weight:600;
+    display:flex;align-items:center;gap:10px;border:1px solid var(--border)}
+  .plan-day summary::marker{color:var(--accent)}
+  .plan-day .steps{margin:8px 0 0 8px;padding-left:16px;
+    border-left:2px dashed var(--border)}
+  .plan-day .step{display:flex;align-items:center;gap:8px;padding:5px 0;
+    font-size:13px;color:var(--muted)}
+  .plan-day .step .dot{width:6px;height:6px;border-radius:50%;
+    background:var(--accent);flex-shrink:0}
+  .log{background:#070b13;border:1px solid var(--border);border-radius:16px;
+    height:520px;overflow-y:auto;padding:16px;font-family:var(--mono);
+    font-size:13px;white-space:pre-wrap;line-height:1.6;
+    scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+  .log::-webkit-scrollbar{width:8px}
+  .log::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+  .log-line{display:flex;gap:10px;animation:fadeIn .25s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}
+    to{opacity:1;transform:translateY(0)}}
+  .log-line .ts{color:#4b5563;flex-shrink:0}
+  .log-line.info .msg{color:#c7d2fe}
+  .log-line.ok   .msg{color:#86efac}
+  .log-line.warn .msg{color:#fcd34d}
+  .log-line.err  .msg{color:#fca5a5}
+  .status{display:flex;align-items:center;gap:10px;margin-top:14px;
+    font-size:13px;color:var(--muted)}
+  .spinner{width:14px;height:14px;border-radius:50%;
+    border:2px solid var(--border);border-top-color:var(--accent);
+    animation:spin .8s linear infinite;display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .dot-idle{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .footer{margin-top:30px;text-align:center;color:#3f4a5c;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="brand">
+      <div class="logo">🔥</div>
+      <div>
+        <h1>Yandex Split Warmup</h1>
+        <div class="tag">Автоматический прогрев · Playwright на Railway</div>
+      </div>
+    </div>
+    <div class="badge" id="badge">● Ready</div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card" style="margin-bottom:22px">
+        <h2>Аккаунт</h2>
+        <label for="account">Логин / телефон / email</label>
+        <input id="account" type="text" placeholder="user@yandex.ru" autocomplete="username">
+
+        <label for="password">Пароль</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+
+        <label for="dayLimit">Прогнать дней</label>
+        <select id="dayLimit">
+          <option value="1">День 1 — быстро (~15 сек)</option>
+          <option value="2">День 1–2 — средне (~25 сек)</option>
+          <option value="3">Полный цикл (~40 сек)</option>
+        </select>
+
+        <button id="start" class="primary">🚀 Запустить прогрев</button>
+
+        <div class="status">
+          <div class="dot-idle" id="dotIdle"></div>
+          <div class="spinner" id="spinner"></div>
+          <span id="statusText">Готов к запуску</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Сценарий прогрева</h2>
+        <div id="plan"></div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column">
+      <h2>Живой журнал</h2>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <div class="footer">Yandex Split Warmup · frontend on Netlify · backend on Railway</div>
+</div>
+
+<script>
+// ====== URL бэкенда на Railway ======
+const API_URL = 'https://ЗАМЕНИ-НА-СВОЙ-ДОМЕН.up.railway.app';
+// =====================================
+
+const PLAN = [
+  {day:1, title:"Знакомство с сервисом", steps:[
+    "Открыть split.yandex.ru",
+    "Прокрутить условия",
+    "Каталог Маркета",
+    "Прокрутить каталог",
+    "Вернуться в Сплит"
+  ]},
+  {day:2, title:"Формируем интерес", steps:[
+    "Открыть Сплит","Каталог Маркета","Прокрутка",
+    "Категория «Электроника»","Прокрутка категории"
+  ]},
+  {day:3, title:"Финальная активность", steps:[
+    "Открыть Сплит","История заказов","Профиль Яндекса",
+    "Вернуться в Сплит","Прокрутка главной"
+  ]},
+];
+function renderPlan(){
+  const el = document.getElementById('plan');
+  PLAN.forEach(d=>{
+    const det=document.createElement('details');
+    det.className='plan-day'; det.open=d.day===1;
+    det.innerHTML=`<summary>📅 День ${d.day} — ${d.title}</summary>
+      <div class="steps">${d.steps.map(s=>`<div class="step"><span class="dot"></span>${s}</div>`).join('')}</div>`;
+    el.appendChild(det);
+  });
+}
+renderPlan();
+
+function logLine(msg, kind='info'){
+  const log=document.getElementById('log');
+  const t=new Date().toLocaleTimeString();
+  const div=document.createElement('div');
+  div.className=`log-line ${kind}`;
+  div.innerHTML=`<span class="ts">[${t}]</span><span class="msg">${msg.replace(/</g,'&lt;')}</span>`;
+  log.appendChild(div); log.scrollTop=log.scrollHeight;
+}
+function setStatus(text, running){
+  document.getElementById('statusText').textContent=text;
+  document.getElementById('spinner').style.display=running?'inline-block':'none';
+  document.getElementById('dotIdle').style.display=running?'none':'inline-block';
+  const b=document.getElementById('badge');
+  b.textContent=running?'● Running':'● Ready';
+  b.style.background=running?'rgba(252,63,29,.15)':'rgba(34,197,94,.12)';
+  b.style.color=running?'#ff7a45':'#22c55e';
+}
+
+const startBtn=document.getElementById('start');
+startBtn.addEventListener('click', async ()=>{
+  const account=document.getElementById('account').value.trim();
+  const password=document.getElementById('password').value;
+  const dayLimit=parseInt(document.getElementById('dayLimit').value,10);
+  if(!account||!password){alert('Введите логин и пароль');return;}
+
+  document.getElementById('log').innerHTML='';
+  startBtn.disabled=true;
+  setStatus('Работает…', true);
+  logLine('Отправка запроса на сервер…', 'info');
+
+  try{
+    const resp = await fetch(`${API_URL}/api/warmup`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({account, password, day_limit:dayLimit}),
+    });
+    if(!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+    while(true){
+      const {value, done} = await reader.read();
+      if(done) break;
+      buf += decoder.decode(value, {stream:true});
+      const parts = buf.split('\n\n');
+      buf = parts.pop();
+      for(const part of parts){
+        const line = part.replace(/^data:\s*/, '').trim();
+        if(!line) continue;
+        try{
+          const ev = JSON.parse(line);
+          if(ev.done){
+            logLine('■ Стрим завершён', 'ok');
+            setStatus('Прогрев завершён', false);
+            startBtn.disabled=false;
+            return;
+          }
+          logLine(ev.msg, ev.kind || 'info');
+        }catch(e){
+          logLine(line, 'info');
+        }
+      }
+    }
+    startBtn.disabled=false;
+    setStatus('Готов к запуску', false);
+  }catch(e){
+    logLine('Ошибка сети: '+e.message, 'err');
+    setStatus('Ошибка', false);
+    startBtn.disabled=false;
+  }
+});
+</script>
+</body>
+</html>
